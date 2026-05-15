@@ -35,6 +35,10 @@ from immich_ml.sessions.ort import OrtSession
 from immich_ml.sessions.rknn import RknnSession, run_inference
 
 
+def test_uses_numpy_below_2_4() -> None:
+    assert np.lib.NumpyVersion(np.__version__) < np.lib.NumpyVersion("2.4.0")
+
+
 class TestBase:
     def test_sets_default_cache_dir(self) -> None:
         encoder = OpenClipTextualEncoder("ViT-B-32__openai")
